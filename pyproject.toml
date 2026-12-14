@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comment-category-prediction"
+version = "0.1.0"
+description = "Modular multi-class comment category prediction pipeline"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "scikit-learn>=1.2.0",
+    "matplotlib>=3.7.0",
+    "seaborn>=0.12.0",
+    "tqdm>=4.65.0",
+    "wordcloud>=1.9.0",
+    "xgboost>=1.7.0",
+    "joblib>=1.3.0",
+]
+
+[project.scripts]
+comment-category-train = "scripts.train:main"
+comment-category-predict = "scripts.predict:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
